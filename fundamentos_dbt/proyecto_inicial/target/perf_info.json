@@ -1,0 +1,52 @@
+{
+    "path_count": 214,
+    "parsed_path_count": 214,
+    "static_analysis_path_count": 0,
+    "static_analysis_parsed_path_count": 0,
+    "is_partial_parse_enabled": true,
+    "is_static_analysis_enabled": true,
+    "read_files_elapsed": 4.019719300093129,
+    "load_macros_elapsed": 1.6419144000392407,
+    "parse_project_elapsed": 0.11629160004667938,
+    "patch_sources_elapsed": 0.05684220022521913,
+    "process_manifest_elapsed": 0.1379055001307279,
+    "load_all_elapsed": 6.0789546999149024,
+    "projects": [
+        {
+            "project_name": "taller_ventas",
+            "elapsed": 0.11229939968325198,
+            "parsers": [
+                {
+                    "parser": "test",
+                    "elapsed": 0.10282750008627772,
+                    "parsed_path_count": 2
+                }
+            ],
+            "parsed_path_count": 2
+        },
+        {
+            "project_name": "dbt_databricks",
+            "elapsed": 0.0014944002032279968,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt_spark",
+            "elapsed": 0.0010029999539256096,
+            "parsers": [],
+            "parsed_path_count": 0
+        },
+        {
+            "project_name": "dbt",
+            "elapsed": 0.0013800000306218863,
+            "parsers": [
+                {
+                    "parser": "doc",
+                    "elapsed": 0.00019829999655485153,
+                    "parsed_path_count": 1
+                }
+            ],
+            "parsed_path_count": 1
+        }
+    ]
+}
