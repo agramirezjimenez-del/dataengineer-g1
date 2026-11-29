@@ -1,11 +1,21 @@
 
   
+    
+        create or replace table `workspace`.`taller_dbt_analytics`.`stg_ventas`
+      
+      
+    using delta
   
-  create or replace view `workspace`.`taller_dbt_analytics`.`stg_ventas`
-  
-  
-  as (
-    select
+      
+      
+      
+      
+      
+      
+      
+      
+      as
+      select
     cast(id_linea as integer) as linea_id,
     cast(id_venta as integer) as venta_id,
     cast(fecha as date) as fecha,
@@ -21,4 +31,4 @@
     -- TODO: venta_id, fecha, cliente_id, producto_id, cantidad,
     -- precio_unitario, descuento_pct y estado
 from `workspace`.`taller_dbt_raw`.`ventas`
-  )
+  

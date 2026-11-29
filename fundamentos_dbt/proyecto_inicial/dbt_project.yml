@@ -8,7 +8,7 @@ clean-targets: [target, dbt_packages]
 models:
   taller_ventas:
     staging:
-      +materialized: view
+      +materialized: table
     marts:
       +materialized: table
       +file_format: delta
