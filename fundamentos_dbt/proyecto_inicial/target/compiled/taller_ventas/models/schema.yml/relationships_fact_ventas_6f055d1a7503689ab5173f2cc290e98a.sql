@@ -1,0 +1,25 @@
+
+    
+    
+
+with child as (
+    select producto_id as from_field
+    from `workspace`.`taller_dbt_analytics`.`fact_ventas`
+    where producto_id is not null
+),
+
+parent as (
+    select producto_id as to_field
+    from `workspace`.`taller_dbt_analytics`.`dim_producto`
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+

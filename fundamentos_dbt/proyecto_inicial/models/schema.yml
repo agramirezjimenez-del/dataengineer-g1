@@ -1,0 +1,115 @@
+version: 2
+models:
+  - name: stg_clientes
+    description: Clientes con nombres y ciudades normalizados.
+    columns:
+      - name: cliente_id
+        description: Identificador del cliente.
+      - name: nombre
+        description: Nombre sin espacios externos y con iniciales mayúsculas.
+      - name: dni
+        description: Identificador único
+      - name: ciudad
+        description: Ciudad normalizada.
+  - name: stg_productos
+    description: Catálogo de productos normalizados.
+    columns:
+      - name: producto_id
+        description: Identificador del producto.
+      - name: producto
+        description: Nombre del producto.
+      - name: categoria
+        description: Categoria en minúsculas y sin espacios 
+  - name: stg_ventas
+    description: Catálogo de productos normalizados.
+    columns:
+      - name: linea_id
+        description: Identificador de la línea.
+      - name: venta_id
+        description: Identificador de venta.
+      - name: fecha
+        description: Fecha de la venta.
+      - name: cliente_id
+        description: Identificador del cliente     
+      - name: producto_id
+        description: Identificador del producto 
+      - name: cantidad
+        description: unidades de producto de la linea 
+      - name: precio_unitario
+        description: Precio histórico
+      - name: descuento_pct
+        description: Descuento procentual de 0 a 100
+      - name: estado
+        description: Estado normalizado a minúsculas
+  - name: dim_cliente
+    description: Tabla dimensional de cliente.
+    columns:
+      - name: cliente_id
+        description: Identificador del cliente.
+        data_tests: [unique, not_null]
+      - name: nombre
+        description: Nombre sin espacios externos y con iniciales mayúsculas.
+      - name: dni
+        description: Identificador único
+      - name: ciudad
+        description: Ciudad normalizada.  
+  - name: dim_producto
+    description: Tabla dimensional de producto.
+    columns:
+      - name: producto_id
+        description: Identificador del producto.
+        data_tests: [unique, not_null]
+      - name: producto
+        description: Nombre del producto.
+      - name: categoria
+        description: Categoria en minúsculas y sin espacios 
+  - name: fact_ventas
+    description: Tabla de ventas facturadas.
+    columns:
+      - name: linea_id
+        description: Identificador de la línea.
+        data_tests: [unique, not_null]
+      - name: venta_id
+        description: Identificador de venta.
+        data_tests: [not_null]
+      - name: fecha
+        description: Fecha de la venta.
+        data_tests: [not_null]
+      - name: cliente_id
+        description: Identificador del cliente     
+        data_tests: 
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_cliente')
+                field: cliente_id
+      - name: producto_id
+        description: Identificador del producto 
+        data_tests: 
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_producto')
+                field: producto_id
+      - name: cantidad
+        description: unidades de producto de la linea 
+        data_tests: [not_null]
+      - name: precio_unitario
+        description: Precio histórico
+        data_tests: [not_null]
+      - name: descuento_pct
+        description: Descuento procentual de 0 a 100
+        data_tests: [not_null]
+      - name: estado
+        description: Estado normalizado a minúsculas 
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['pagada','cancelada','pendiente']
+      - name: venta_bruta
+        description: Cantidad por precio unitario
+      - name: descuento
+        description: Descuento 
+      - name: venta_neta
+        description: Cantidad por precio

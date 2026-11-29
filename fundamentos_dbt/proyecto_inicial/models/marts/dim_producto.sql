@@ -1,5 +1,5 @@
 select 
     producto_id,
     producto,
-    categoria,
+    categoria
 from {{ ref('stg_productos') }}

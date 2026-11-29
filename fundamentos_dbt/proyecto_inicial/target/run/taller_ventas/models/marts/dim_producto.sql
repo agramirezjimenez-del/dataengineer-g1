@@ -16,9 +16,8 @@
       
       as
       select 
-    cliente_id,
-    nombre,
-    dni,
-    ciudad
-from `workspace`.`taller_dbt_analytics`.`stg_clientes`
+    producto_id,
+    producto,
+    categoria
+from `workspace`.`taller_dbt_analytics`.`stg_productos`
   
