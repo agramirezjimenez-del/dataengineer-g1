@@ -113,3 +113,16 @@ models:
         description: Descuento 
       - name: venta_neta
         description: Cantidad por precio
+  - name: mart_ventas_categoria
+    description: Ventas pagadas por mes y categoria
+    columns:
+      - name: mes
+        description: Primer día del mes
+        data_tests: [not_null]
+      - name: categoria
+        description: Categoria del producto
+        data_tests: [not_null]
+      - name: venta_neta
+        description: Venta neta pagada
+        data_tests: [not_null]
+          
