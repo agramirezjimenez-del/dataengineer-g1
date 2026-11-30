@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Dato crudo de Open-Meteo tal cual llego (JSON). Se puede reprocesar todo desde aqui."
+    schema: raw
+    tables:
+      - name: open_meteo_payloads
+        description: "Una fila por (fuente, ciudad, ventana de fechas) con el JSON original."
+        loaded_at_field: ingested_at
+        freshness:
+          warn_after: {count: 2, period: day}
+          error_after: {count: 7, period: day}
+        columns:
+          - name: source
+            tests:
+              - not_null
+              - accepted_values:
+                  values: ["archive", "air_quality"]
+          - name: city_id
+            tests:
+              - not_null
+          - name: payload
+            tests:
+              - not_null

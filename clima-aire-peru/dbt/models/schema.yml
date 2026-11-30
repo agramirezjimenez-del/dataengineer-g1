@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_weather_daily
+    description: "Clima diario por ciudad, desempaquetado del JSON crudo. Grano: ciudad-dia."
+    columns:
+      - name: city_date_key
+        tests: [unique, not_null]
+
+  - name: stg_air_quality_hourly
+    description: "Calidad del aire por hora y ciudad. Grano: ciudad-hora."
+    columns:
+      - name: city_hour_key
+        tests: [unique, not_null]
+
+  - name: dim_city
+    description: "Dimension de ciudades. Grano: una fila por ciudad."
+    columns:
+      - name: city_id
+        tests: [unique, not_null]
+
+  - name: fct_weather_daily
+    description: "Hechos de clima. Grano: una fila por ciudad y dia."
+    columns:
+      - name: city_date_key
+        tests: [unique, not_null]
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_city')
+              field: city_id
+          - accepted_values:
+              values: ["lima", "arequipa", "cusco", "piura", "iquitos"]
+      - name: date_day
+        tests: [not_null]
+      - name: precipitation_mm
+        tests:
+          - not_null
+
+  - name: fct_air_quality_daily
+    description: "Hechos de calidad del aire agregados por dia. Grano: ciudad-dia."
+    columns:
+      - name: city_date_key
+        tests: [unique, not_null]
+      - name: city_id
+        tests:
+          - relationships:
+              to: ref('dim_city')
+              field: city_id
+
+  - name: fct_clima_aire_diario
+    description: "Clima + aire por ciudad y dia. Tabla principal para responder las preguntas."
+    columns:
+      - name: city_date_key
+        tests: [unique, not_null]
+
+  - name: fct_heat_waves
+    description: "Un evento de ola de calor por fila (>= 3 dias seguidos sobre el p90 de la ciudad)."
+    columns:
+      - name: heat_wave_id
+        tests: [unique, not_null]
+      - name: duration_days
+        tests: [not_null]

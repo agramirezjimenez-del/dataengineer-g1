@@ -1,0 +1,29 @@
+name: clima_aire_peru
+version: "1.0.0"
+config-version: 2
+profile: clima_aire_peru
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+
+models:
+  clima_aire_peru:
+    staging:
+      +materialized: view
+      +schema: staging
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  clima_aire_peru:
+    +schema: marts
+    cities:
+      +column_types:
+        latitude: numeric
+        longitude: numeric
+
+# Para que los schemas se llamen exactamente "staging" y "marts" (sin prefijo public_)
+# ver macros/generate_schema_name.sql
