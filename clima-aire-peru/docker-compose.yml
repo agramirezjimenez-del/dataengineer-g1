@@ -33,7 +33,7 @@ services:
       RAW_DATA_DIR: /opt/airflow/data/raw
       DBT_PROJECT_DIR: /opt/airflow/dbt
     ports:
-      - "8080:8080"
+      - "8081:8080"
     volumes:
       - ./dags:/opt/airflow/dags
       - ./src:/opt/airflow/src
